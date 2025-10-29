@@ -1,0 +1,24 @@
+<h2>Welcome Employee</h2>
+<h3>Your Tasks</h3>
+<table border="1">
+<tr><th>Title</th><th>Description</th><th>Status</th><th>Remark</th><th>Action</th></tr>
+{% for t in tasks %}
+<tr>
+  <td>{{ t['title'] }}</td>
+  <td>{{ t['description'] }}</td>
+  <td>{{ t['status'] }}</td>
+  <td>{{ t['remark'] }}</td>
+  <td>
+    <form method="POST" action="/update_task/{{ t['id'] }}">
+      <select name="status">
+        <option value="Completed">Completed</option>
+        <option value="Not Done">Not Done</option>
+      </select>
+      <input type="text" name="remark" placeholder="Add remark">
+      <button type="submit">Update</button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</table>
+<a href="/logout">Logout</a>

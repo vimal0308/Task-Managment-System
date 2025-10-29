@@ -1,0 +1,31 @@
+<h2>Welcome Admin</h2>
+<form method="POST" action="/create_task">
+    <input type="text" name="title" placeholder="Task title"><br><br>
+    <textarea name="description" placeholder="Task description"></textarea><br><br>
+    <select name="assigned_to">
+        {% for e in employees %}
+        <option value="{{ e['id'] }}">{{ e['username'] }}</option>
+        {% endfor %}
+    </select><br><br>
+    <button type="submit">Assign Task</button>
+</form>
+
+<h3>All Tasks</h3>
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Employee</th>
+        <th>Status</th>
+        <th>Remark</th>
+    </tr>
+    {% for t in tasks %}
+    <tr>
+        <td>{{ t['title'] }}</td>
+        <td>{{ t['username'] }}</td>
+        <td>{{ t['status'] }}</td>
+        <td>{{ t['remark'] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/logout">Logout</a>
